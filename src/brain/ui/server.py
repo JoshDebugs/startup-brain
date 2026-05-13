@@ -20,11 +20,16 @@ from brain.config import settings
 app = FastAPI(title="Startup Brain — Trace Replay")
 
 DEMO_MODE = os.environ.get("BRAIN_DEMO_MODE", "").lower() in ("1", "true", "yes")
-DEMO_BANNER_HTML = """<div style="background:#fef3c7;border-left:4px solid #f59e0b;padding:12px 16px;margin:0 0 16px;border-radius:6px">
+REPO_URL = os.environ.get("BRAIN_REPO_URL", "https://huggingface.co/spaces/feelingjosh/startup-brain")
+CASE_STUDY_URL = os.environ.get(
+    "BRAIN_CASE_STUDY_URL",
+    "https://huggingface.co/spaces/feelingjosh/startup-brain/blob/main/docs/case_study.md",
+)
+DEMO_BANNER_HTML = f"""<div style="background:#fef3c7;border-left:4px solid #f59e0b;padding:12px 16px;margin:0 0 16px;border-radius:6px">
 <strong>Demo mode.</strong> These are curated traces baked into the deployed image. Clone
-<a href="https://github.com/" style="color:#1d4ed8;text-decoration:underline">the repo</a>
+<a href="{REPO_URL}" style="color:#1d4ed8;text-decoration:underline">the repo</a>
 and add your OpenRouter key to <code>.env</code> to run audits live. See
-<a href="https://github.com/" style="color:#1d4ed8;text-decoration:underline">docs/case_study.md</a>
+<a href="{CASE_STUDY_URL}" style="color:#1d4ed8;text-decoration:underline">docs/case_study.md</a>
 for methodology and numbers.
 </div>"""
 
