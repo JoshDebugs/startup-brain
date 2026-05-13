@@ -1,0 +1,39 @@
+# Fly.io config for the Startup Brain trace UI.
+# Rename the app to something unique on `fly launch`, or edit `app =` and
+# run `fly deploy`. The trace UI is read-only and ships with the image,
+# so no secrets, no volumes, no database required.
+
+app = "startup-brain"
+primary_region = "iad"
+
+[build]
+
+[env]
+  BRAIN_DEMO_MODE = "1"
+  BRAIN_TRACE_DIR = "/app/demo/traces"
+
+[http_service]
+  internal_port = 8000
+  force_https = true
+  auto_stop_machines = "stop"
+  auto_start_machines = true
+  min_machines_running = 0
+  processes = ["app"]
+
+  [http_service.concurrency]
+    type = "requests"
+    soft_limit = 50
+    hard_limit = 100
+
+  [[http_service.checks]]
+    grace_period = "5s"
+    interval = "15s"
+    method = "GET"
+    timeout = "5s"
+    path = "/healthz"
+
+[[vm]]
+  size = "shared-cpu-1x"
+  memory = "256mb"
+  cpu_kind = "shared"
+  cpus = 1
